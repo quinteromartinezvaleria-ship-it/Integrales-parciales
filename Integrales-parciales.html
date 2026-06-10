@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrales por Fracciones Parciales</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f0f2f5;
+padding:15px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+}
+
+input,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+font-size:16px;
+}
+
+button{
+background:#1a73e8;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+.resultado{
+margin-top:15px;
+padding:10px;
+background:#34a853;
+color:white;
+border-radius:5px;
+}
+
+.paso{
+margin-top:10px;
+padding:10px;
+background:#f8f9fa;
+border-left:4px solid #1a73e8;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Integrales por Fracciones Parciales</h2>
+
+<p>Escribe valores para:</p>
+
+<input id="a" type="number" placeholder="a">
+<input id="b" type="number" placeholder="b">
+
+<p>Integral:</p>
+
+<b>∫ dx / ((x+a)(x+b))</b>
+
+<button onclick="resolver()">Resolver</button>
+
+<div id="salida"></div>
+
+</div>
+
+<script>
+
+function resolver(){
+
+let a=parseFloat(document.getElementById("a").value);
+let b=parseFloat(document.getElementById("b").value);
+
+if(isNaN(a)||isNaN(b)){
+alert("Ingresa ambos valores");
+return;
+}
+
+if(a===b){
+alert("a y b deben ser diferentes");
+return;
+}
+
+let A=1/(b-a);
+let B=-1/(b-a);
+
+document.getElementById("salida").innerHTML=`
+
+<div class="paso">
+1/((x+${a})(x+${b}))
+=
+${A.toFixed(3)}/(x+${a})
++
+${B.toFixed(3)}/(x+${b})
+</div>
+
+<div class="paso">
+Integrando término a término:
+</div>
+
+<div class="resultado">
+${A.toFixed(3)} ln|x+${a}| +
+(${B.toFixed(3)}) ln|x+${b}| + C
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
